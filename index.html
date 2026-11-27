@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Momo's game</title>
+    <link rel="stylesheet" href="./styles/styles.css">
+    <script src="./scripts/styling.js" defer></script>
+    <script src="./scripts/logic.js" defer></script>
+</head>
+<body>
+    <header class="header-title">
+        <h1>Momo's RPG</h1>
+    </header>
+<main class="main">
+    <section class="game-container">
+        <div class="battle-area">
+            <div class="fighter">
+                <h2 class="player-title">Player</h2>
+
+                <div class="fighter-image">
+                    <img src="./images/pikachu.svg" alt="Pickachu, player's character">
+                </div>
+
+                <div class="health-container">
+                    <div class="health-bar">
+                        <div id="player-health-bar" class="health-fill player-health"></div>
+                    </div>
+
+                    <p>
+                        HP: <span id="player-health">120</span> / 120
+                    </p>
+                </div>
+            </div>
+
+            <div class="fighter">
+                <h2 class="enemy-title">Opponent</h2>
+                <div class="fighter-image" id="enemy-image">
+                    <img src="./images/mewtwo.svg" alt="Mewtwo, opponent's character">
+                </div>
+                <div class="health-container">
+                    <div class="health-bar">
+                        <div id="enemy-health-bar" class="health-fill enemy-health"></div>
+                    </div>
+                    <p>
+                        HP: <span id="enemy-health">150</span> / 150
+                    </p>
+                </div>
+            </div>
+
+        </div>
+        <div class="battle-log">
+            <h2 id="game-title">The Battle Begins</h2>
+            <p id="story-text">
+                Prepare yourself for battle!
+            </p>
+        </div>
+
+        
+        <div id="choices" class="choices">
+            <button id="start-button">Start Battle</button>
+        </div>
+
+        <p id="healing-text">
+            Healing potions remaining: <span id="heal-count">2</span>
+        </p>
+
+        <div id="game-message"></div>
+
+    </section>
+</main>
+
+</body>
+</html>
