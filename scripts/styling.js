@@ -1,9 +1,19 @@
 const sound = new Audio("Tavern_music.mp3");
-sound.play();
 
-var image = document.querySelector(".main");
-image.style.background = "url(\"./images/tavern_background.jpg\") no-repeat center center";
-image.style.backgroundSize = "cover";
+const musicButton = document.querySelector(".music-button");
+
+sound.pause();
+musicButton.textContent = "Play Music";
+
+musicButton.addEventListener("click", function () {
+    if (sound.paused) {
+        sound.play();
+        musicButton.textContent = "Pause Music";
+    } else {
+        sound.pause();
+        musicButton.textContent = "Play Music";
+    }
+});
 
 const mobileStyles = document.createElement("style");
 
@@ -25,6 +35,11 @@ mobileStyles.textContent = `
 
     .header-title {
         background-color: #B1F2D3;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 15px;
     }
 
     h1 {
@@ -65,7 +80,6 @@ mobileStyles.textContent = `
         justify-content: center;
         align-items: center;
         margin-bottom: 15px;
-        contain: content;
         background-size: cover;
     }
 
@@ -101,11 +115,11 @@ mobileStyles.textContent = `
         transition: width 0.3s ease;
     }
 
-    .player-health {
+    .player-health-bar {
         background-color: #22a06b;
     }
 
-    .enemy-health {
+    .enemy-health-bar {
         background-color: #d94b4b;
     }
 
@@ -123,14 +137,14 @@ mobileStyles.textContent = `
         margin-bottom: 12px;
     }
 
-    #game-title,
-    #story-text,
-    #game-message,
-    #healing-text {
+    .game-title,
+    .story-text,
+    .game-message,
+    .healing-text {
         color: white;
     }
 
-    #game-message {
+    .game-message {
         text-align: center;
         font-size: 2rem;
         font-weight: bold;
@@ -165,5 +179,7 @@ document.head.insertBefore(mobileStyles, cssFile);
 
 const main = document.querySelector(".main");
 
-main.style.background = 'url("./images/tavern_background.jpg") no-repeat center center';
+main.style.background =
+    'url("./images/tavern_background.jpg") no-repeat center center';
+
 main.style.backgroundSize = "cover";
